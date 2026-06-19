@@ -1,0 +1,106 @@
+---
+import '../styles/global.css'; 
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Dashboard de Jugadores | CompetenciApp</title>
+  </head>
+  <body class="bg-brand-orange1 min-h-screen p-4 md:p-8 font-sans">
+    
+    <div class="max-w-6xl mx-auto">
+      <div class="flex justify-between items-center mb-8 bg-brand-green p-6 rounded-xl shadow-md">
+        <h1 class="text-3xl font-bold text-white">Listado de Jugadores</h1>
+        <a href="/registrar" class="bg-brand-orange text-white font-bold py-2 px-4 rounded-md hover:opacity-90 transition-opacity duration-300 shadow-md">
+          + Nuevo Jugador
+        </a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-100 text-gray-700 uppercase text-sm border-b-2 border-gray-200">
+                <th class="p-4 font-bold">Nombre Completo</th>
+                <th class="p-4 font-bold">Cédula</th>
+                <th class="p-4 font-bold text-center">Edad</th>
+                <th class="p-4 font-bold text-center">Género</th>
+                <th class="p-4 font-bold">Nivel</th>
+                <th class="p-4 font-bold">Club/Academia</th>
+                <th class="p-4 font-bold">Teléfono</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-jugadores" class="divide-y divide-gray-200 text-brand-dark1">
+              <tr>
+                <td colspan="7" class="p-8 text-center text-gray-500">
+                  Cargando jugadores...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      import { supabase } from '../lib/supabase';
+
+      async function cargarJugadores() {
+        const tbody = document.getElementById('tabla-jugadores');
+        
+        // 1. Consultar los datos a Supabase
+        // Usamos .select('*') para traer todas las columnas y .order() para ordenarlos
+        const { data: jugadores, error } = await supabase
+          .from('jugadores')
+          .select('*')
+          .order('created_at', { ascending: false }); // Muestra los más recientes primero
+
+        if (error) {
+          console.error('Error al cargar jugadores:', error);
+          if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-red-500 font-bold">Error al cargar los datos. Revisa la consola.</td></tr>`;
+          }
+          return;
+        }
+
+        // 2. Verificar si hay datos
+        if (!jugadores || jugadores.length === 0) {
+          if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-gray-500">No hay jugadores registrados todavía.</td></tr>`;
+          }
+          return;
+        }
+
+        // 3. Generar el HTML para cada fila de la tabla
+        let htmlFilas = '';
+        jugadores.forEach((jugador) => {
+          htmlFilas += `
+            <tr class="hover:bg-gray-50 transition-colors duration-200">
+              <td class="p-4 font-medium">${jugador.nombre_completo}</td>
+              <td class="p-4 text-gray-600">${jugador.cedula || '-'}</td>
+              <td class="p-4 text-center">${jugador.edad}</td>
+              <td class="p-4 text-center">
+                <span class="px-2 py-1 rounded-full text-xs font-bold ${jugador.genero === 'Masculino' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">
+                  ${jugador.genero}
+                </span>
+              </td>
+              <td class="p-4 font-semibold text-brand-orange">${jugador.nivel}</td>
+              <td class="p-4 text-gray-600">${jugador.club || 'Sin club'}</td>
+              <td class="p-4 text-gray-600">${jugador.telefono || '-'}</td>
+            </tr>
+          `;
+        });
+
+        // 4. Insertar las filas en la tabla
+        if (tbody) {
+          tbody.innerHTML = htmlFilas;
+        }
+      }
+
+      // Ejecutar la función cuando la página cargue
+      document.addEventListener('DOMContentLoaded', cargarJugadores);
+    </script>
+  </body>
+</html>

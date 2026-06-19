@@ -1,17 +1,93 @@
 ---
-
+import '../styles/global.css';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Panel de Control | CompetenciApp</title>
+  </head>
+  <body class="bg-gray-50 min-h-screen flex font-sans text-brand-dark1">
+    
+    <aside class="w-64 bg-brand-green text-white hidden md:flex flex-col shadow-xl">
+      <div class="p-6 flex items-center justify-center border-b border-white/10">
+        <h2 class="text-2xl font-bold text-brand-orange">Competenci<span class="text-white">App</span></h2>
+      </div>
+      
+      <nav class="flex-1 p-4 space-y-2">
+        <a href="/admin" class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded-md font-medium transition-colors">
+          📊 Resumen
+        </a>
+        <a href="/admin/torneos" class="flex items-center gap-3 hover:bg-white/10 px-4 py-3 rounded-md font-medium transition-colors">
+          🏆 Torneos
+        </a>
+        <a href="/dashboard" class="flex items-center gap-3 hover:bg-white/10 px-4 py-3 rounded-md font-medium transition-colors">
+          👥 Jugadores
+        </a>
+        <a href="/admin/resultados" class="flex items-center gap-3 hover:bg-white/10 px-4 py-3 rounded-md font-medium transition-colors">
+          🎾 Resultados
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-white/10">
+        <button class="w-full bg-red-500/20 text-red-200 hover:bg-red-500 hover:text-white px-4 py-2 rounded-md transition-colors text-sm font-bold">
+          Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col">
+      
+      <header class="bg-white shadow-sm py-4 px-8 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-800">Resumen General</h1>
+        <div class="flex items-center gap-4">
+          <span class="text-sm font-medium bg-brand-orange/20 text-brand-orange px-3 py-1 rounded-full">Admin Mode</span>
+        </div>
+      </header>
+
+      <div class="p-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+            <div>
+              <p class="text-sm text-gray-500 font-medium mb-1">Total Jugadores</p>
+              <h3 class="text-3xl font-bold text-brand-green">142</h3>
+            </div>
+            <div class="bg-blue-50 p-3 rounded-lg text-2xl">👥</div>
+          </div>
+          
+          <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+            <div>
+              <p class="text-sm text-gray-500 font-medium mb-1">Torneos Activos</p>
+              <h3 class="text-3xl font-bold text-brand-orange">2</h3>
+            </div>
+            <div class="bg-orange-50 p-3 rounded-lg text-2xl">🏆</div>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+            <div>
+              <p class="text-sm text-gray-500 font-medium mb-1">Partidos Hoy</p>
+              <h3 class="text-3xl font-bold text-brand-dark1">12</h3>
+            </div>
+            <div class="bg-green-50 p-3 rounded-lg text-2xl">🎾</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <h3 class="text-lg font-bold mb-4 border-b pb-2">Acciones Rápidas</h3>
+          <div class="flex gap-4">
+            <a href="/admin/crear-torneo" class="bg-brand-orange text-white px-6 py-3 rounded-md font-medium hover:opacity-90 shadow-md transition">
+              + Crear Nuevo Torneo
+            </a>
+            <a href="/registrar" class="bg-brand-green text-white px-6 py-3 rounded-md font-medium hover:opacity-90 shadow-md transition">
+              + Registrar Jugador
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+    
+  </body>
 </html>
